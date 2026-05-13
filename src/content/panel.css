@@ -1,0 +1,172 @@
+/* Row: #description and speed panel are direct children of .yt-speed-layout */
+.yt-speed-layout {
+  --yt-speed-fg: #0f0f0f;
+  --yt-speed-fg-muted: #606060;
+  --yt-speed-bg: #f2f2f2;
+  --yt-speed-border: rgba(0, 0, 0, 0.1);
+  --yt-speed-accent: #065fd4;
+  --yt-speed-radius: 12px;
+  --yt-speed-font: "Roboto", "Arial", sans-serif;
+  /* Match speed panel card padding so inner text lines up with panel content */
+  --yt-speed-desc-pad-block: 14px;
+  --yt-speed-desc-pad-inline: 16px;
+
+  display: flex;
+  gap: 16px;
+  /* Same row height when description is shorter than the panel (collapsed): both columns stretch */
+  align-items: stretch;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 0;
+  font-family: var(--yt-speed-font);
+}
+
+html[dark] .yt-speed-layout,
+html[system-icons][dark] .yt-speed-layout,
+ytd-app[dark] .yt-speed-layout {
+  --yt-speed-fg: #f1f1f1;
+  --yt-speed-fg-muted: #aaa;
+  --yt-speed-bg: #272727;
+  --yt-speed-border: rgba(255, 255, 255, 0.1);
+  --yt-speed-accent: #3ea6ff;
+}
+
+.yt-speed-layout--wide {
+  flex-direction: row;
+}
+
+.yt-speed-layout--narrow {
+  flex-direction: column;
+}
+
+/* Style #description itself — no extra wrapper; it is a direct flex child of .yt-speed-layout */
+.yt-speed-layout > #description {
+  flex: 1 1 auto;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  background: var(--yt-speed-bg);
+  border: 1px solid var(--yt-speed-border);
+  border-radius: var(--yt-speed-radius);
+  padding: var(--yt-speed-desc-pad-block) var(--yt-speed-desc-pad-inline);
+  align-self: stretch;
+}
+
+.yt-speed-layout--narrow > #description {
+  order: 2;
+  width: 100%;
+}
+
+.yt-speed-panel-host {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-self: stretch;
+}
+
+.yt-speed-layout--narrow .yt-speed-panel-host {
+  order: 1;
+  width: 100%;
+}
+
+/* Panel — outer vertical padding matches description card for aligned tops */
+.yt-speed-panel {
+  background: var(--yt-speed-bg);
+  border: 1px solid var(--yt-speed-border);
+  border-radius: var(--yt-speed-radius);
+  padding: var(--yt-speed-desc-pad-block) var(--yt-speed-desc-pad-inline);
+  min-width: min(100%, 220px);
+  box-sizing: border-box;
+  flex: 0 0 auto;
+}
+
+.yt-speed-panel__label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--yt-speed-fg-muted);
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+.yt-speed-panel__slider-wrap {
+  margin: 0 0 12px;
+  padding: 0 2px;
+}
+
+.yt-speed-slider {
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  accent-color: var(--yt-speed-accent);
+  box-sizing: border-box;
+}
+
+.yt-speed-slider:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.yt-speed-panel__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.yt-speed-chip {
+  appearance: none;
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  line-height: 1.2;
+  color: var(--yt-speed-fg);
+  background: transparent;
+  border: 1px solid var(--yt-speed-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.yt-speed-chip:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+html[dark] .yt-speed-chip:hover,
+html[system-icons][dark] .yt-speed-chip:hover,
+ytd-app[dark] .yt-speed-chip:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.yt-speed-chip:focus-visible {
+  outline: 2px solid var(--yt-speed-accent);
+  outline-offset: 2px;
+}
+
+.yt-speed-chip--active {
+  color: var(--yt-speed-accent);
+  border-color: var(--yt-speed-accent);
+  background: rgba(6, 95, 212, 0.08);
+}
+
+html[dark] .yt-speed-chip--active,
+html[system-icons][dark] .yt-speed-chip--active,
+ytd-app[dark] .yt-speed-chip--active {
+  background: rgba(62, 166, 255, 0.12);
+}
+
+.yt-speed-panel__current {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--yt-speed-fg-muted);
+}
+
+.yt-speed-panel__current strong {
+  color: var(--yt-speed-fg);
+  font-weight: 600;
+}

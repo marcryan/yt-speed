@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Speed Panel",
+  "version": "1.0.0",
+  "description": "Playback speed controls beside the video description on YouTube watch pages.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/watch*",
+        "https://www.youtube.com/live*",
+        "https://www.youtube-nocookie.com/embed/*"
+      ],
+      "js": ["src/content/index.js"],
+      "css": ["src/content/panel.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
