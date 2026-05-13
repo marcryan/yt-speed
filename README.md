@@ -28,4 +28,4 @@ No build step—plain JS and CSS.
 
 ## License
 
-Add a license file if you publish this repo publicly.
+MIT
